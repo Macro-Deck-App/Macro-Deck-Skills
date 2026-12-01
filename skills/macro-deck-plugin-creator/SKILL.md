@@ -1,6 +1,6 @@
 ---
 name: macro-deck-plugin-creator
-description: Create, modify, test, review, document and prepare for Store publishing Macro Deck 3 plugins. Turns a rough plugin idea into a working, tested, licensed and release-ready plugin repository, or changes an existing Macro Deck 3 plugin in place, including plugins that add support for a hardware device, using the current official SDK, plugin CLI, template, manifest schema, Creator Guidelines and release workflow. Use when the user wants a new Macro Deck plugin, asks to add or change actions, variables, widgets, settings, device support or other capabilities of a Macro Deck plugin, or wants a plugin checked for Store readiness. Detects Macro Deck 2 projects and does not treat them as ordinary plugins.
+description: Create, modify, test, review, document and prepare for Store publishing Macro Deck 3 plugins. Turns a rough plugin idea into a working, tested, licensed and release-ready plugin repository, or changes an existing Macro Deck 3 plugin in place, including plugins that add support for a hardware device, using the current official SDK, plugin CLI, template, manifest schema, Creator Guidelines and release workflow. Use when the user wants a new Macro Deck plugin, asks to add or change actions, variables, widgets, settings, device support or other capabilities of a Macro Deck plugin, or wants a plugin checked for Store readiness, or wants Store screenshots for a plugin. Detects Macro Deck 2 projects and does not treat them as ordinary plugins.
 ---
 
 # Macro Deck Plugin Creator
@@ -179,6 +179,14 @@ consent), state exactly what was not verified. A device plugin additionally need
 hardware ([device-support.md](references/device-support.md#tests-and-validation)); without the
 device, name the models and behaviors that stay unverified.
 
+**Store screenshots.** When the user asks for Store screenshots, or a plugin with visible
+functionality is prepared for its first listing, produce them per
+[store-screenshots.md](references/store-screenshots.md): build a small scene in a dedicated deck
+folder with the plugin running live (with the user's consent), capture the real UI losslessly in
+every meaningful state, show widgets in several sizes and the plugin's variables, and compose 3 to 5
+slides at exactly 1920x1080 with `$SKILL_DIR/scripts/compose-store-screenshots.py`. Never use mockups
+or generated UI.
+
 ### 7. Final review (delegate to a different agent)
 
 A reviewer who has the original request, the accepted plan, the diff and current sources, but not the
@@ -207,6 +215,7 @@ approval.
 | [references/manifests.md](references/manifests.md) | Editing or checking `manifest.json` and `macrodeck-build.json`, the AI statement |
 | [references/creator-guidelines.md](references/creator-guidelines.md) | Checking Store compliance |
 | [references/store-submission-checks.md](references/store-submission-checks.md) | What the upload, the pre-flight checks and the moderator review enforce; self-review |
+| [references/store-screenshots.md](references/store-screenshots.md) | Creating Store screenshots: scene, capture, 1920x1080 composition, checks |
 | [references/dependency-security.md](references/dependency-security.md) | Before adding any dependency or action |
 | [references/security.md](references/security.md) | Code-level security review and secret handling |
 | [references/licensing.md](references/licensing.md) | LICENSE, NOTICE, THIRD-PARTY-NOTICES, assets |
@@ -222,5 +231,6 @@ approval.
 | `scripts/fetch-policies.py` | Current Creator Guidelines, blocked packages, SDK policy |
 | `scripts/check-plugin.py` | Manifest consistency, build configuration, CLI/SDK version match, workflows, tracked binaries, packed artifact limits, placeholders, secrets, style |
 | `scripts/inventory-dependencies.py` | Shipped NuGet packages with license metadata, draft THIRD-PARTY-NOTICES |
+| `scripts/compose-store-screenshots.py` | 1920x1080 Store screenshots from real UI captures (needs Pillow and Chrome, Chromium or Edge) |
 
 Templates for the two workflows are in `templates/`.
