@@ -1,6 +1,6 @@
 ---
 name: macro-deck-plugin-creator
-description: Create, modify, test, review, document and prepare for Store publishing Macro Deck 3 plugins. Turns a rough plugin idea into a working, tested, licensed and release-ready plugin repository, or changes an existing Macro Deck 3 plugin in place, using the current official SDK, plugin CLI, template, manifest schema, Creator Guidelines and release workflow. Use when the user wants a new Macro Deck plugin, asks to add or change actions, variables, widgets, settings or other capabilities of a Macro Deck plugin, or wants a plugin checked for Store readiness. Detects Macro Deck 2 projects and does not treat them as ordinary plugins.
+description: Create, modify, test, review, document and prepare for Store publishing Macro Deck 3 plugins. Turns a rough plugin idea into a working, tested, licensed and release-ready plugin repository, or changes an existing Macro Deck 3 plugin in place, including plugins that add support for a hardware device, using the current official SDK, plugin CLI, template, manifest schema, Creator Guidelines and release workflow. Use when the user wants a new Macro Deck plugin, asks to add or change actions, variables, widgets, settings, device support or other capabilities of a Macro Deck plugin, or wants a plugin checked for Store readiness. Detects Macro Deck 2 projects and does not treat them as ordinary plugins.
 ---
 
 # Macro Deck Plugin Creator
@@ -101,6 +101,7 @@ and cannot be safely defaulted. Typical genuine questions:
   [release-workflow.md](references/release-workflow.md#platforms)). Without OS-specific code, build for
   Windows, Linux and macOS without asking.
 - **Product choices** the idea leaves open and that change behavior materially.
+- **Hardware at hand**: for a device plugin, which models the user owns and can test on.
 
 Defaults that need no question but must be reported at the end: license (MIT unless dependencies or
 the user say otherwise, see [licensing.md](references/licensing.md)), plugin id from publisher and
@@ -140,6 +141,11 @@ Hand the implementer: the original request, the accepted plan, the research brie
 `AGENTS.md`, the style rules above, the dependency and security constraints, and the verified API
 references. Allow reasonable technical deviations from the plan and have them reported.
 
+If the plugin brings hardware or a custom client into Macro Deck as a device, follow
+[device-support.md](references/device-support.md) from planning on: the plugin is a transport,
+Macro Deck draws the keys and owns the gestures, and a look or behavior the contract cannot express
+is raised with the user as a host capability request instead of being built into the plugin.
+
 If the plugin draws widgets or other UI and the user gave no design, follow
 [widget-design.md](references/widget-design.md). Develop widgets with the preview CLI:
 write `[UiPreview]` scenarios and iterate on `macrodeck-plugin preview render` output (PNG, no
@@ -169,7 +175,9 @@ ask before you start and never enter credentials yourself. For widgets and other
 visually in the states and sizes listed in
 [testing-and-debugging.md](references/testing-and-debugging.md#runtime-and-ui-validation). If a
 needed capability is missing or the user declines (no desktop app, no display, no browser tool, no
-consent), state exactly what was not verified.
+consent), state exactly what was not verified. A device plugin additionally needs a check on real
+hardware ([device-support.md](references/device-support.md#tests-and-validation)); without the
+device, name the models and behaviors that stay unverified.
 
 ### 7. Final review (delegate to a different agent)
 
@@ -194,6 +202,7 @@ approval.
 | --- | --- |
 | [references/sdk-and-cli.md](references/sdk-and-cli.md) | Resolving versions, installing the CLI, scaffolding, finding documentation |
 | [references/plugin-architecture.md](references/plugin-architecture.md) | Designing and writing plugin code, tests, comments |
+| [references/device-support.md](references/device-support.md) | Plugin adds support for hardware or a custom client as a Macro Deck device |
 | [references/widget-design.md](references/widget-design.md) | Plugin draws widgets, folder views or other UI and the user gave no design |
 | [references/manifests.md](references/manifests.md) | Editing or checking `manifest.json` and `macrodeck-build.json`, the AI statement |
 | [references/creator-guidelines.md](references/creator-guidelines.md) | Checking Store compliance |

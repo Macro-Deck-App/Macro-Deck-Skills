@@ -14,8 +14,9 @@ over the plugin protocol. Roughly (verify names in the generated project and SDK
   alone; extra DI registrations go on `builder.Services` before `Build()`.
 - One integration class implementing the SDK's plugin integration interface. Capabilities are opted
   into by implementing that capability's interface on the integration (actions, config flow,
-  variables, events, issues, music player, weather, profiles, UI providers and others, see
-  `/features/`). Implement only what the idea needs.
+  variables, events, issues, music player, weather, profiles, UI providers, device and layout
+  providers and others, see `/features/`). Implement only what the idea needs. A plugin that
+  brings hardware into Macro Deck follows [device-support.md](device-support.md).
 - Actions are definition classes plus executors. Variables, events and catalogs are declared by
   providers.
 - `manifest.json` is the plugin identity. The integration carries no id, name or version.
