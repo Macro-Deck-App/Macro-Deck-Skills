@@ -125,6 +125,11 @@ level was reached.
    or tell the user what remains. If no browser tool exists, or the user declines, say so and ask the
    user for screenshots or to look themselves.
 
+6. **Real hardware**, for a device plugin: with the user's consent and the device attached to
+   their machine, run against the local Macro Deck and have the user confirm what only the
+   hardware shows (pictures, orientation, presses, replug, host restart). See
+   [device-support.md](device-support.md#tests-and-validation).
+
 Check these states and sizes, and iterate on problems found:
 
 - rendering and correctness of values, text overflow and ellipsis, layout and alignment, icons and
