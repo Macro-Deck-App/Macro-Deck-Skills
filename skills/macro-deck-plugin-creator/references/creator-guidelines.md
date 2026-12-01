@@ -59,7 +59,7 @@ the ones that have been stable; add any new section the fetched version contains
 | Legal compliance | No content or function that facilitates illegal activity, bypasses security, or violates privacy law |
 | Privacy and data handling | Only necessary data, documented network communication and external services in README, credentials only for a clear purpose, minimal permissions |
 | AI features and generated content | Accurate `ai` declaration (see [manifests.md](manifests.md)), user notification, provenance preserved, deepfake labeling, services and data disclosed |
-| Store information | Accurate name, description, screenshots; README has install and usage instructions, limitations, required services, configuration steps; no impersonation |
+| Store information | Accurate name, description, screenshots ([store-screenshots.md](store-screenshots.md)); README has install and usage instructions, limitations, required services, configuration steps; no impersonation |
 | Updates and maintenance | Breaking changes documented, no needless breakage of existing configs, ids persisted in user data stay stable |
 
 In the final review, produce an explicit line per area (met, not applicable with reason, or not
